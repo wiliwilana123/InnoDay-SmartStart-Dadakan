@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IOU Smart Start | Student Experience</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{
+ --navy:#101f46;--blue:#2456d8;--blue2:#3977f6;--cyan:#55c4e8;--ink:#1b2942;
+ --muted:#73819a;--line:#e7ecf4;--bg:#f4f7fc;--white:#fff;--mint:#e8f7f0;
+ --rose:#fff0f1;--sand:#fff7e8;--lav:#f1efff;--shadow:0 18px 50px rgba(25,48,98,.10);
+ --shadow2:0 8px 24px rgba(25,48,98,.08);--green:#16845f;--red:#c34e62;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.app{min-height:100vh}
+.topbar{height:76px;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4.5%;position:sticky;top:0;z-index:30}
+.brand{display:flex;align-items:center;gap:12px;min-width:220px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(140deg,#123cae,#4e9af7);color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 8px 18px #2456d84a}.brandname{font-family:Manrope,sans-serif;font-size:17px;font-weight:800;letter-spacing:-.5px;color:var(--navy)}.brandname span{color:var(--blue)}
+.nav{display:flex;align-items:center;gap:7px}.nav button{background:transparent;border:0;color:#68768d;padding:11px 15px;border-radius:11px;font-weight:700;font-size:13px;transition:.2s}.nav button:hover,.nav button.active{background:#edf2ff;color:var(--blue)}
+.profile{display:flex;align-items:center;gap:11px}.notif{width:38px;height:38px;border-radius:12px;background:#f5f7fb;border:1px solid var(--line);display:grid;place-items:center;color:#63718a;position:relative}.notif:after{content:'';position:absolute;width:7px;height:7px;border-radius:50%;background:#f26c78;right:8px;top:7px;border:2px solid white}.profiletext{text-align:right;font-size:11px;color:var(--muted);line-height:1.35}.profiletext b{display:block;color:var(--navy);font-size:12px}.avatar{height:39px;width:39px;border-radius:50%;background:linear-gradient(135deg,#dbe7ff,#b5d7ff);display:grid;place-items:center;color:#1946b3;font-weight:800}
+.shell{max-width:1320px;margin:0 auto;padding:32px 34px 60px}
+.page{display:none;animation:fade .28s ease}.page.active{display:block}@keyframes fade{from{opacity:.25;transform:translateY(7px)}to{opacity:1;transform:none}}
+.hero{border-radius:24px;background:linear-gradient(115deg,#102b70 0%,#174ac3 56%,#4d9cf4 100%);padding:34px 38px;color:white;position:relative;overflow:hidden;box-shadow:0 18px 42px rgba(26,67,171,.19);display:flex;justify-content:space-between;align-items:center;min-height:208px}
+.hero:before,.hero:after{content:'';position:absolute;border:1px solid #ffffff24;border-radius:50%}.hero:before{width:330px;height:330px;right:80px;top:-185px}.hero:after{width:240px;height:240px;right:-50px;bottom:-150px}
+.hero-content{position:relative;z-index:2;max-width:700px}.eyebrow{font-size:11px;letter-spacing:1.8px;font-weight:800;text-transform:uppercase;opacity:.78}.hero h1{font:800 30px/1.2 Manrope,sans-serif;margin:12px 0 10px;letter-spacing:-.8px}.hero p{color:#dbe8ff;margin:0;max-width:600px;font-size:14px;line-height:1.65}.hero-actions{display:flex;gap:10px;margin-top:22px}.btn{border:0;border-radius:11px;padding:12px 17px;font-size:13px;font-weight:800;transition:.18s;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn:hover{transform:translateY(-1px);filter:brightness(1.03)}.btn-white{background:#fff;color:#1644b4}.btn-glass{background:#ffffff1b;border:1px solid #ffffff55;color:#fff}.btn-primary{background:linear-gradient(135deg,#2456d8,#3977f6);color:#fff;box-shadow:0 8px 18px #2456d82b}.btn-soft{background:#edf2ff;color:var(--blue)}.btn-outline{background:white;border:1px solid var(--line);color:#4a5a75}.hero-art{position:relative;z-index:1;width:210px;height:150px;display:grid;place-items:center;margin-right:40px}.orb{position:absolute;width:150px;height:150px;border-radius:50%;background:linear-gradient(135deg,#ffffff36,#ffffff08);border:1px solid #ffffff35}.laptop{position:relative;width:150px;height:100px;border:7px solid #dceaff;border-bottom-width:11px;border-radius:12px;background:#fff;box-shadow:0 18px 30px #09225a66;transform:rotate(-5deg);display:grid;place-items:center;color:#2456d8;font-size:42px}.laptop:after{content:'';position:absolute;width:174px;height:8px;background:#c6d8fa;bottom:-17px;left:-18px;border-radius:0 0 12px 12px}.spark{position:absolute;color:#ffe08b;font-size:24px}.spark.s1{right:8px;top:12px}.spark.s2{left:2px;bottom:14px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:30px 0 16px}.section-head h2{font:800 20px Manrope;margin:0;color:var(--navy)}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.textlink{border:0;background:transparent;color:var(--blue);font-weight:800;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:20px}.stat{background:#fff;border:1px solid var(--line);border-radius:17px;padding:18px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 4px 14px #19376b08}.stat-icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px}.stat:nth-child(1) .stat-icon{background:#eaf0ff;color:#2456d8}.stat:nth-child(2) .stat-icon{background:#e8f7f0;color:#16845f}.stat:nth-child(3) .stat-icon{background:#fff4e5;color:#c17b21}.stat small{display:block;color:var(--muted);font-size:11px}.stat b{display:block;color:var(--navy);font:800 17px Manrope;margin-top:2px}
+.tilegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.tile{border:1px solid transparent;border-radius:16px;min-height:112px;padding:18px 16px;text-align:left;display:flex;align-items:center;gap:14px;transition:.2s;position:relative;overflow:hidden}.tile:hover{transform:translateY(-3px);box-shadow:var(--shadow2)}.tileicon{height:44px;width:44px;border-radius:13px;display:grid;place-items:center;font-size:20px;flex-shrink:0}.tile b{display:block;font-size:13px;color:var(--navy)}.tile small{display:block;color:#71809a;font-size:11px;margin-top:4px}.tile.blue{background:#edf2ff;border-color:#e3eaff}.tile.blue .tileicon{background:#dce7ff;color:#2456d8}.tile.green{background:#eaf7f1;border-color:#e0f1e9}.tile.green .tileicon{background:#d3eee1;color:#16845f}.tile.rose{background:#fff0f1;border-color:#fae4e6}.tile.rose .tileicon{background:#ffdcdf;color:#c34e62}.tile.sand{background:#fff7e8;border-color:#f6ecd8}.tile.sand .tileicon{background:#ffedc9;color:#a96e1c}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 5px 20px #1c3c7410}.pagetitle{font:800 26px Manrope;color:var(--navy);margin:4px 0 7px}.pagesub{color:var(--muted);font-size:13px;margin:0 0 22px}.crumb{font-size:11px;color:#8b98ad;font-weight:700;letter-spacing:.7px;text-transform:uppercase}
+.course-tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}.course-tabs button{border:0;border-radius:9px;background:#f2f5fa;color:#65738a;padding:10px 14px;font-size:12px;font-weight:800}.course-tabs button.active{background:#eaf0ff;color:var(--blue)}
+.course-card{border:1px solid #e4eaf3;border-radius:13px;overflow:hidden;margin:13px 0}.course-head{background:linear-gradient(90deg,#123eaf,#225bd5);padding:15px 19px;color:white;font-weight:800;display:flex;justify-content:space-between}.course-body{display:flex;align-items:center;justify-content:space-between;padding:17px 19px;gap:14px}.course-meta{font-size:12px;color:#66758b}.course-meta b{color:#2456d8}.course-action{display:flex;align-items:center;gap:12px}.badge{background:#eef3ff;color:#315ac4;padding:5px 9px;border-radius:99px;font-size:10px;font-weight:800}
+.help-hero{background:linear-gradient(115deg,#112d75,#2355c9);border-radius:20px;padding:25px 28px;color:white;display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;overflow:hidden}.help-hero h1{font:800 25px Manrope;margin:8px 0}.help-hero p{color:#dce8ff;margin:0;max-width:590px;font-size:13px}.help-hero .hero-symbol{font-size:66px;opacity:.9;margin:0 28px}
+.help-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:17px;margin-top:18px;align-items:start}.help-side{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px}.side-label{font-size:10px;color:#9aa5b7;letter-spacing:1.2px;font-weight:800;padding:8px 10px}.sideitem{width:100%;border:0;background:transparent;text-align:left;padding:12px 11px;border-radius:10px;color:#5b6980;font-weight:700;font-size:12px;display:flex;gap:10px;align-items:center}.sideitem:hover,.sideitem.active{background:#edf2ff;color:#2456d8}.sideitem .si{font-size:17px;width:22px;text-align:center}.side-note{background:#f5f8ff;border-radius:12px;padding:13px;margin-top:16px;color:#687790;font-size:11px;line-height:1.55}.side-note b{display:block;color:#24468f;margin-bottom:4px}
+.assistant{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 5px 20px #1c3c7408}.assistant-head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.assistant-brand{display:flex;align-items:center;gap:11px}.bot-avatar{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#1745bd,#55a9ed);display:grid;place-items:center;color:white;font-size:21px;box-shadow:0 7px 15px #2456d833}.assistant-brand b{display:block;color:var(--navy);font:800 14px Manrope}.assistant-brand small{color:var(--muted);font-size:11px}.live{display:flex;align-items:center;gap:6px;color:#16845f;font-size:10px;font-weight:800;background:#eaf7f1;padding:7px 10px;border-radius:99px}.live:before{content:'';width:6px;height:6px;border-radius:50%;background:#1aaf76}
+.assistant-body{padding:20px 22px 14px}.welcome-bot{display:flex;gap:11px;align-items:flex-start}.welcome-bot .bot-avatar{width:32px;height:32px;border-radius:10px;font-size:16px;flex-shrink:0}.msg{max-width:86%;border-radius:15px;padding:13px 15px;font-size:12px;line-height:1.65}.msg.bot{background:#f3f6fb;color:#34445d;border-top-left-radius:4px}.msg.user{background:#eaf1ff;color:#193d91;margin-left:auto;border-top-right-radius:4px}.msg strong{color:#173e9e}.suggest-label{font-size:10px;color:#95a1b3;font-weight:800;letter-spacing:1px;margin:20px 0 10px}.suggestions{display:flex;flex-wrap:wrap;gap:8px}.suggest{border:1px solid #dfe7f5;background:#fff;color:#34517f;border-radius:99px;padding:9px 12px;font-size:11px;font-weight:700}.suggest:hover{background:#edf2ff;border-color:#cbd9ff;color:var(--blue)}
+.chat-messages{display:flex;flex-direction:column;gap:11px;max-height:360px;overflow:auto;padding:18px 0 5px}.answer-list{padding-left:19px;margin:7px 0}.answer-list li{margin:5px 0}.source-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.source-chip{background:#eaf7f1;color:#187653;border-radius:7px;padding:5px 8px;font-size:10px;font-weight:800}.feedback{display:flex;align-items:center;gap:8px;margin-top:8px;color:#8793a6;font-size:10px}.feedback button{border:1px solid #e5eaf2;background:#fff;border-radius:7px;padding:4px 8px;color:#63718a;font-size:11px}
+.chat-composer{padding:15px 19px;background:#fbfcfe;border-top:1px solid var(--line)}.composerbox{display:flex;gap:9px;background:white;border:1px solid #dce4f0;border-radius:13px;padding:7px 8px 7px 14px;box-shadow:0 3px 10px #19376b08}.composerbox:focus-within{border-color:#8eafff;box-shadow:0 0 0 3px #2456d814}.composerbox input{flex:1;border:0;outline:0;min-width:0;font-size:12px;color:var(--ink)}.sendbtn{width:39px;height:39px;border:0;border-radius:10px;background:var(--blue);color:white;font-size:17px}.composer-foot{display:flex;justify-content:space-between;color:#9aa5b7;font-size:10px;margin-top:9px}.escalatebar{margin:14px 19px 18px;padding:13px 14px;border:1px solid #f3e4c5;background:#fff9ed;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:12px}.escalatebar b{display:block;color:#75511c;font-size:12px}.escalatebar small{display:block;color:#94794e;font-size:10px;margin-top:3px}
+.faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:17px}.faq{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;text-align:left;transition:.18s}.faq:hover{border-color:#b9cbfa;background:#fbfcff;transform:translateY(-2px)}.faq b{font-size:12px;color:var(--navy);display:block}.faq small{font-size:10px;color:var(--muted);display:block;margin-top:5px}
+.journey{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:22px 0}.step{border-radius:15px;padding:19px 12px;text-align:center;background:#edf2ff;min-height:190px}.step:nth-child(2){background:#eaf7f1}.step:nth-child(3){background:#fff7e8}.step:nth-child(4){background:#fff0f1}.step:nth-child(5){background:#f1efff}.stepnum{height:27px;width:27px;background:#2456d8;color:#fff;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;font-size:11px;font-weight:800}.stepicon{font-size:29px}.step h3{font:800 12px Manrope;color:var(--navy);margin:9px 0 6px}.step p{font-size:10px;color:#687790;line-height:1.5;margin:0}
+.banner2{background:linear-gradient(100deg,#eaf0ff,#f2f7ff);border-radius:15px;padding:19px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}.banner2 h3{margin:0;font:800 16px Manrope;color:var(--navy)}.banner2 p{margin:4px 0 0;font-size:11px;color:var(--muted)}
+
+.overlay{position:fixed;inset:0;background:rgba(7,18,46,.58);backdrop-filter:blur(2px);z-index:80;display:none}.overlay.show{display:block}
+.tourbox{
+ position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:max(16px,env(safe-area-inset-bottom))!important;
+ transform:translateX(-50%)!important;z-index:100!important;
+ width:min(620px,calc(100vw - 28px));max-height:min(360px,58vh);
+ background:linear-gradient(145deg,#fff 0%,#f8faff 100%);padding:0;border-radius:20px;
+ box-shadow:0 28px 90px rgba(4,17,50,.42),0 0 0 1px rgba(160,190,255,.8);
+ display:none;overflow:hidden;border:1px solid #d8e4ff;
+}
+.tourbox.show{display:flex;flex-direction:column;animation:tourIn .22s ease-out}
+@keyframes tourIn{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+.tour-topline{height:5px;background:#e8eefb;flex-shrink:0}
+.tour-progress{height:5px;background:linear-gradient(90deg,#2456d8,#51c5ee);width:0;transition:width .25s}
+.tour-content{padding:18px 22px 10px;overflow-y:auto;min-height:0}
+.tourtop{display:flex;justify-content:space-between;align-items:center;color:var(--blue);font-size:10px;font-weight:800;letter-spacing:1px}
+.tourclose{border:0;background:#edf2fb;border-radius:50%;width:30px;height:30px;color:#536681;font-size:18px;flex-shrink:0}
+.tourbox h3{font:800 17px Manrope;color:var(--navy);margin:11px 0 6px}
+.tourbox p{font-size:12px;color:#65738b;line-height:1.65;margin:0 0 4px}
+.tourbottom{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px 17px;background:rgba(248,250,255,.98);border-top:1px solid #e8edf7;flex-shrink:0}
+.tourbottom small{color:#8290a7;font-weight:800;font-size:10px;letter-spacing:.5px;white-space:nowrap}
+.tour-actions{display:flex;gap:8px;align-items:center}
+.tour-actions .btn{min-width:86px;padding:11px 15px;white-space:nowrap}
+.tour-actions .btn-primary{min-width:116px}
+.tourfocus{outline:3px solid #55c8f2!important;outline-offset:3px!important;position:relative!important;z-index:95!important;scroll-margin-top:100px;scroll-margin-bottom:390px;box-shadow:0 0 0 8px rgba(85,200,242,.18),0 12px 28px rgba(16,47,106,.18)!important}
+@media(max-width:600px){
+ .tourbox{width:calc(100vw - 20px);bottom:max(10px,env(safe-area-inset-bottom))!important;max-height:min(390px,62vh);border-radius:17px}
+ .tour-content{padding:15px 16px 8px}
+ .tourbox h3{font-size:15px}
+ .tourbottom{padding:10px 14px 13px;gap:8px}
+ .tourbottom small{font-size:9px}
+ .tour-actions{gap:6px}
+ .tour-actions .btn{min-width:68px;padding:10px 11px;font-size:11px}
+ .tour-actions .btn-primary{min-width:95px}
+}
+.modalback{position:fixed;inset:0;background:#091b3c88;z-index:70;display:none;align-items:center;justify-content:center;padding:18px}.modalback.show{display:flex}.modal{background:white;border-radius:18px;padding:25px;max-width:490px;width:100%;box-shadow:var(--shadow)}.modal h2{font:800 20px Manrope;color:var(--navy);margin:0 0 6px}.modal p{font-size:12px;color:var(--muted);line-height:1.55}.field{display:block;font-size:11px;color:#52627a;font-weight:800;margin:12px 0 5px}.modal input,.modal textarea{width:100%;border:1px solid #dce4ef;border-radius:9px;padding:11px;font-size:12px;outline:0}.modal input:focus,.modal textarea:focus{border-color:#8eafff}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
+.toast{position:fixed;bottom:22px;right:22px;z-index:90;background:#142f72;color:white;padding:13px 17px;border-radius:11px;box-shadow:var(--shadow);font-size:12px;display:none}.toast.show{display:block;animation:fade .2s}
+footer{text-align:center;color:#9aa5b7;font-size:10px;padding:30px}
+@media(max-width:980px){.hero-art{margin-right:0}.tilegrid{grid-template-columns:repeat(2,1fr)}.help-layout{grid-template-columns:1fr}.help-side{display:grid;grid-template-columns:repeat(2,1fr)}.side-note{grid-column:1/-1}.journey{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.topbar{height:auto;min-height:68px;padding:10px 14px;flex-wrap:wrap}.brand{min-width:0}.nav{order:3;width:100%;overflow:auto}.nav button{padding:9px 11px;white-space:nowrap}.profiletext{display:none}.shell{padding:20px 14px 40px}.hero{padding:25px 22px}.hero h1{font-size:24px}.hero-art{display:none}.stats{grid-template-columns:1fr}.tilegrid{grid-template-columns:repeat(2,1fr)}.tile{padding:13px 10px;gap:9px}.tileicon{width:36px;height:36px}.course-body{align-items:flex-start;flex-wrap:wrap}.course-action{width:100%;justify-content:space-between}.help-hero .hero-symbol{display:none}.faq-grid{grid-template-columns:1fr}.journey{grid-template-columns:1fr}.escalatebar{align-items:flex-start;flex-direction:column}.section-head{align-items:flex-start;gap:10px;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><div class="logo">✦</div><div class="brandname">IOU <span>SMART START</span></div></div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard">Beranda</button>
+  <button data-page="courses">Kursus Saya</button>
+  <button data-page="help">Pusat Bantuan AI</button>
+  <button data-page="guide">Panduan</button>
+ </nav>
+ <div class="profile"><button class="notif" title="Notifikasi">♧</button><div class="profiletext"><b>Area Mahasiswa</b>Student Portal</div><div class="avatar">M</div></div>
+</header>
+
+<main class="shell">
+<section id="dashboard" class="page active">
+ <div class="hero">
+  <div class="hero-content">
+   <div class="eyebrow">DIGITAL SELF-ONBOARDING EXPERIENCE</div>
+   <h1>Mulai perjalanan akademikmu<br>lebih mudah bersama IOU.</h1>
+   <p>Kenali fitur LMS, temukan materi perkuliahan, dan dapatkan bantuan kapan pun dibutuhkan — dalam satu pengalaman yang terpandu.</p>
+   <div class="hero-actions"><button class="btn btn-white" id="launchTour">✦ Mulai Tur Lengkap</button><button class="btn btn-glass" data-go="help">Tanya AI Assistant ↗</button></div>
+  </div>
+  <div class="hero-art"><div class="orb"></div><div class="laptop">▤</div><span class="spark s1">✦</span><span class="spark s2">✧</span></div>
+ </div>
+ <div class="stats">
+  <div class="stat"><div class="stat-icon">◎</div><div><small>Pengalaman onboarding</small><b>Terpandu & mandiri</b></div></div>
+  <div class="stat"><div class="stat-icon">✧</div><div><small>Pusat bantuan</small><b>AI Knowledge Base</b></div></div>
+  <div class="stat"><div class="stat-icon">↗</div><div><small>Dukungan lanjutan</small><b>Eskalasi ke HSA</b></div></div>
+ </div>
+ <div class="section-head"><div><h2>Jelajahi layanan mahasiswa</h2><p>Akses cepat ke menu dan fitur penting dalam LMS IOU.</p></div><span class="pill">Quick access</span></div>
+ <div class="tilegrid">
+  <button class="tile green" data-tour="0"><span class="tileicon">▣</span><span><b>Demo Kursus</b><small>Kenali lingkungan belajar</small></span></button>
+  <button class="tile blue" data-go="courses" data-tour="1"><span class="tileicon">▤</span><span><b>Kursus Saya</b><small>Materi dan aktivitas kuliah</small></span></button>
+  <button class="tile rose" data-go="guide" data-tour="2"><span class="tileicon">▧</span><span><b>Panduan Perkuliahan</b><small>Langkah awal mahasiswa</small></span></button>
+  <button class="tile sand" data-go="help"><span class="tileicon">✧</span><span><b>Pusat Bantuan AI</b><small>Temukan jawaban cepat</small></span></button>
+  <button class="tile blue"><span class="tileicon">▦</span><span><b>Registrasi Mata Kuliah</b><small>Informasi registrasi</small></span></button>
+  <button class="tile green"><span class="tileicon">◷</span><span><b>Jadwal Kegiatan</b><small>Agenda akademik</small></span></button>
+  <button class="tile sand"><span class="tileicon">▤</span><span><b>Daftar Nilai</b><small>Pantau hasil belajar</small></span></button>
+  <button class="tile rose" data-go="help"><span class="tileicon">☏</span><span><b>Hubungi HSA</b><small>Bantuan lebih lanjut</small></span></button>
+ </div>
+</section>
+
+<section id="courses" class="page">
+ <div class="panel">
+  <div class="crumb">AREA MAHASISWA / KURSUS</div><h1 class="pagetitle">Kursus Saya</h1><p class="pagesub">Temukan mata kuliah, materi pembelajaran, aktivitas, dan tugas yang perlu diselesaikan.</p>
+  <div class="course-tabs"><button class="active">✓ MK Saat Ini</button><button>Semua MK</button><button>MK yang Ditempuh</button><button>Status Kelulusan</button></div>
+  <div class="course-card"><div class="course-head">Psikologi Positif (PPPS 202) <span class="badge" style="background:#ffffff25;color:white">Sedang ditempuh</span></div><div class="course-body"><div class="course-meta"><b>▥ Nilai MK: —</b><br><small>Informasi nilai mengikuti data pada LMS Anda.</small></div><div class="course-action"><div class="course-meta"><b>TUGAS</b><br><a class="textlink" href="#" onclick="demoNotice(event)">✎ Assignment (2)</a></div><button class="btn btn-soft" onclick="contextHelp('Psikologi Positif')">ⓘ Panduan tugas</button></div></div></div>
+  <div class="course-card"><div class="course-head">Stres dan Koping (PSAC 202)</div><div class="course-body"><div class="course-meta"><b>▥ Nilai MK: —</b><br><small>Materi dan aktivitas mata kuliah.</small></div><div class="course-action"><div class="course-meta"><b>TUGAS</b><br><a class="textlink" href="#" onclick="demoNotice(event)">✎ Assignment (1)</a></div><button class="btn btn-soft" onclick="contextHelp('Stres dan Koping')">ⓘ Panduan tugas</button></div></div></div>
+  <div class="course-card"><div class="course-head">Metode Penelitian dan Statistika (PRMS 202)</div><div class="course-body"><div class="course-meta"><b>▥ Nilai MK: —</b><br><small>Materi dan aktivitas mata kuliah.</small></div><div class="course-action"><div class="course-meta"><b>TUGAS</b><br><a class="textlink" href="#" onclick="demoNotice(event)">✎ Assignment</a></div><button class="btn btn-soft" onclick="contextHelp('Metode Penelitian dan Statistika')">ⓘ Panduan tugas</button></div></div></div>
+ </div>
+</section>
+
+<section id="help" class="page">
+ <div class="help-hero">
+  <div><div class="eyebrow">IOU SMART START • STUDENT SUPPORT</div><h1>Pusat Bantuan Mahasiswa</h1><p>Butuh bantuan? Tanyakan seputar penggunaan LMS, akses materi, tugas, atau prosedur perkuliahan. Temukan panduan awal dan jalur bantuan lanjutan di sini.</p></div>
+  <div class="hero-symbol">✧</div>
+ </div>
+ <div class="help-layout">
+  <aside class="help-side">
+   <div class="side-label">PUSAT BANTUAN</div>
+   <button class="sideitem active" data-help-tab="ai"><span class="si">✧</span> AI Knowledge Base</button>
+   <button class="sideitem" data-help-tab="faq"><span class="si">▤</span> FAQ & Artikel Bantuan</button>
+   <button class="sideitem" data-help-tab="guide"><span class="si">▧</span> Panduan Mahasiswa</button>
+   <button class="sideitem" id="sideHsa"><span class="si">☏</span> Hubungi HSA</button>
+   <div class="side-note"><b>Butuh bantuan personal?</b>Jika pertanyaan Anda memerlukan pemeriksaan akun atau keputusan staf, teruskan ke Helpdesk Student Affairs (HSA).</div>
+  </aside>
+  <div>
+   <div id="help-ai" class="assistant">
+    <div class="assistant-head"><div class="assistant-brand"><div class="bot-avatar">✧</div><div><b>IOU AI Knowledge Base</b><small>Asisten informasi mahasiswa • Demo interaktif</small></div></div><span class="live">DEMO ACTIVE</span></div>
+    <div class="assistant-body">
+     <div class="welcome-bot"><div class="bot-avatar">✧</div><div class="msg bot">Assalamu'alaikum! Saya <strong>IOU Smart Assistant</strong>. Saya dapat membantu menjelaskan langkah awal penggunaan LMS dan informasi perkuliahan umum. Silakan pilih pertanyaan atau ketik pertanyaan Anda.</div></div>
+     <div class="suggest-label">PERTANYAAN YANG SERING DIAJUKAN</div>
+     <div class="suggestions">
+      <button class="suggest" data-question="Bagaimana cara mengumpulkan tugas di LMS?">Bagaimana mengumpulkan tugas?</button>
+      <button class="suggest" data-question="Bagaimana cara menemukan materi kuliah?">Di mana materi kuliah?</button>
+      <button class="suggest" data-question="Saya lupa password dan tidak bisa login">Saya tidak bisa login</button>
+      <button class="suggest" data-question="Di mana melihat jadwal kegiatan?">Di mana jadwal kegiatan?</button>
+     </div>
+     <div class="chat-messages" id="chatMessages"></div>
+    </div>
+    <div class="chat-composer"><div class="composerbox"><input id="chatInput" placeholder="Ketik pertanyaan Anda di sini..." autocomplete="off"><button class="sendbtn" id="sendChat" aria-label="Kirim">➤</button></div><div class="composer-foot"><span>Jawaban demo berdasarkan skenario FAQ contoh.</span><span>Enter untuk mengirim</span></div></div>
+    <div class="escalatebar"><div><b>Belum menemukan jawaban yang dibutuhkan?</b><small>Teruskan pertanyaan yang belum terjawab kepada tim HSA.</small></div><button class="btn btn-primary" id="openHsa">Eskalasi ke HSA ↗</button></div>
+   </div>
+   <div id="help-faq" class="panel" style="display:none">
+    <div class="crumb">KNOWLEDGE LIBRARY</div><h2 class="pagetitle" style="font-size:21px">FAQ & Artikel Bantuan</h2><p class="pagesub">Pilih topik untuk melihat contoh jawaban dari basis pengetahuan.</p>
+    <div class="faq-grid">
+     <button class="faq" data-question="Bagaimana cara mengumpulkan tugas di LMS?"><b>01 · Pengumpulan tugas</b><small>Langkah mengunggah dan mengirim jawaban Assignment.</small></button>
+     <button class="faq" data-question="Bagaimana cara menemukan materi kuliah?"><b>02 · Akses materi</b><small>Menemukan bahan belajar pada halaman mata kuliah.</small></button>
+     <button class="faq" data-question="Saya lupa password dan tidak bisa login"><b>03 · Login dan akun</b><small>Arahan awal saat tidak dapat masuk ke LMS.</small></button>
+     <button class="faq" data-question="Di mana melihat jadwal kegiatan?"><b>04 · Jadwal kegiatan</b><small>Menemukan agenda dan informasi jadwal.</small></button>
+     <button class="faq" data-question="Bagaimana melihat nilai mata kuliah?"><b>05 · Informasi nilai</b><small>Menemukan menu nilai yang tersedia.</small></button>
+     <button class="faq" data-question="Saya membutuhkan bantuan HSA"><b>06 · Bantuan HSA</b><small>Kapan dan bagaimana meminta bantuan petugas.</small></button>
+    </div>
+   </div>
+   <div id="help-guide" class="panel" style="display:none">
+    <div class="crumb">STUDENT GUIDE</div><h2 class="pagetitle" style="font-size:21px">Panduan Mahasiswa</h2><p class="pagesub">Panduan ringkas untuk memulai aktivitas di LMS IOU.</p>
+    <div class="faq-grid">
+     <button class="faq" data-question="Bagaimana cara menemukan materi kuliah?"><b>Mulai dari Kursus Saya</b><small>Pilih mata kuliah yang sedang ditempuh untuk membuka aktivitas.</small></button>
+     <button class="faq" data-question="Bagaimana cara mengumpulkan tugas di LMS?"><b>Mengerjakan Assignment</b><small>Periksa instruksi, tenggat, dan status pengiriman tugas.</small></button>
+     <button class="faq" data-question="Di mana melihat jadwal kegiatan?"><b>Memeriksa jadwal</b><small>Gunakan menu jadwal dan perhatikan pengumuman resmi.</small></button>
+     <button class="faq" data-question="Saya lupa password dan tidak bisa login"><b>Kendala akses akun</b><small>Gunakan bantuan pemulihan akun atau hubungi HSA.</small></button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="guide" class="page">
+ <div class="panel">
+  <div class="crumb">ONBOARDING PATH</div><h1 class="pagetitle">Perjalanan Awal Mahasiswa</h1><p class="pagesub">IOU Smart Start membantu mahasiswa bergerak dari login pertama hingga menemukan bantuan yang tepat.</p>
+  <div class="journey">
+   <div class="step"><div class="stepnum">1</div><div class="stepicon">⌑</div><h3>Login LMS</h3><p>Masuk ke portal mahasiswa menggunakan akun pribadi.</p></div>
+   <div class="step"><div class="stepnum">2</div><div class="stepicon">✦</div><h3>Guided Tour</h3><p>Kenali menu dan fungsi utama melalui panduan interaktif.</p></div>
+   <div class="step"><div class="stepnum">3</div><div class="stepicon">▤</div><h3>Akses Materi/Kursus</h3><p>Pilih mata kuliah dan temukan bahan pembelajaran.</p></div>
+   <div class="step"><div class="stepnum">4</div><div class="stepicon">☑</div><h3>Tugas & Aktivitas</h3><p>Ikuti instruksi dan kumpulkan tugas melalui Assignment.</p></div>
+   <div class="step"><div class="stepnum">5</div><div class="stepicon">☏</div><h3>AI Help / HSA</h3><p>Dapatkan jawaban awal atau eskalasi ke petugas HSA.</p></div>
+  </div>
+  <div class="banner2"><div><h3>Siap menjelajahi LMS?</h3><p>Mulai tur singkat dan kenali fitur penting satu per satu.</p></div><button class="btn btn-primary" id="launchTour2">Mulai Tur Lengkap →</button></div>
+ </div>
+</section>
+<footer>IOU SMART START • QUICK INTERACTIVE PROTOTYPE • Konsep demonstrasi, belum terhubung ke sistem produksi IOU.</footer>
+</main>
+</div>
+
+<div class="overlay" id="tourOverlay"></div>
+<div class="tourbox" id="tourBox" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+ <div class="tour-topline"><div class="tour-progress" id="tourProgress"></div></div>
+ <div class="tour-content">
+  <div class="tourtop"><span>✦ IOU SMART START • PANDUAN INTERAKTIF</span><button class="tourclose" id="tourClose" aria-label="Tutup panduan">×</button></div>
+  <h3 id="tourTitle">Selamat datang!</h3><p id="tourText"></p>
+ </div>
+ <div class="tourbottom">
+  <small id="tourCount">FITUR 1 / 25</small>
+  <div class="tour-actions">
+   <button class="btn btn-outline" id="tourPrev">← Kembali</button>
+   <button class="btn btn-outline" id="tourSkip">Lewati</button>
+   <button class="btn btn-primary" id="tourNext">Lanjut →</button>
+  </div>
+ </div>
+</div>
+
+<div class="modalback" id="hsaModal"><div class="modal">
+ <div class="crumb">HELPDESK STUDENT AFFAIRS</div><h2>Teruskan pertanyaan ke HSA</h2><p>Isi form simulasi berikut untuk memperlihatkan bagaimana pertanyaan yang belum terjawab dapat diteruskan kepada petugas. Prototype ini tidak mengirim tiket sungguhan.</p>
+ <label class="field">Nama mahasiswa</label><input id="hsaName" placeholder="Nama Anda">
+ <label class="field">Topik bantuan</label><input id="hsaTopic" placeholder="Contoh: Kendala mengakses Assignment">
+ <label class="field">Deskripsi kendala</label><textarea id="hsaDetail" rows="4" placeholder="Jelaskan kendala yang dialami..."></textarea>
+ <div class="modal-actions"><button class="btn btn-outline" id="cancelHsa">Batal</button><button class="btn btn-primary" id="submitHsa">Kirim simulasi →</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const pages=[...document.querySelectorAll('.page')], nav=[...document.querySelectorAll('.nav button')];
+function go(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));nav.forEach(n=>n.classList.toggle('active',n.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+nav.forEach(n=>n.addEventListener('click',()=>go(n.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(window._toast);window._toast=setTimeout(()=>t.style.display='none',3100);}
+function demoNotice(e){e.preventDefault();toast('Demo interaktif: pada LMS produksi, tautan ini membuka halaman Assignment yang sebenarnya.');}
+function contextHelp(name){go('help');document.getElementById('chatInput').value='Bagaimana cara mengumpulkan tugas di LMS?';sendChat();toast('Panduan tugas untuk '+name+' dibuka di Pusat Bantuan.');}
+const answers=[
+ {keys:['tugas','assignment','mengumpulkan','kumpul'],title:'Cara mengumpulkan tugas di LMS',text:'Untuk mengumpulkan tugas, ikuti langkah umum berikut:',steps:['Buka menu <b>Kursus Saya</b>, lalu pilih mata kuliah yang sesuai.','Pilih menu <b>Assignment / Tugas</b> pada halaman mata kuliah.','Baca instruksi, format file, dan batas waktu pengerjaan.','Pilih <b>Unggah Tugas</b>, lampirkan file jawaban, lalu tekan <b>Kirim / Submit</b>.','Periksa kembali status pengiriman untuk memastikan tugas sudah terkirim.'],source:'Panduan penggunaan LMS (contoh)',next:'Jika tombol atau alur pada mata kuliah Anda berbeda, kirimkan tangkapan layar kepada HSA.'},
+ {keys:['materi','modul','bahan belajar'],title:'Menemukan materi perkuliahan',text:'Untuk menemukan materi belajar:',steps:['Buka menu <b>Kursus Saya</b>.','Pilih mata kuliah yang sedang ditempuh.','Cari bagian materi, modul, atau aktivitas pembelajaran pada halaman mata kuliah.','Pilih materi yang ingin dipelajari dan ikuti instruksi yang tersedia.'],source:'Panduan navigasi LMS (contoh)',next:'Nama bagian dapat mengikuti pengaturan masing-masing mata kuliah.'},
+ {keys:['login','password','kata sandi','masuk akun'],title:'Kendala login atau lupa kata sandi',text:'Coba pemeriksaan awal berikut:',steps:['Pastikan nama pengguna atau alamat surel sudah benar.','Periksa kembali kata sandi dan status tombol Caps Lock.','Gunakan tautan <b>Lupa nama pengguna dan kata sandi?</b> pada halaman masuk jika diperlukan.','Jika masih gagal, hubungi HSA untuk pemeriksaan lebih lanjut.'],source:'Halaman masuk LMS IOU',next:'Jangan membagikan kata sandi kepada siapa pun, termasuk melalui chat.'},
+ {keys:['jadwal','kalender','kegiatan'],title:'Melihat jadwal kegiatan',text:'Untuk memeriksa agenda akademik:',steps:['Buka area mahasiswa dan cari menu <b>Jadwal Kegiatan</b>.','Periksa tanggal dan detail kegiatan yang tersedia.','Cocokkan dengan pengumuman resmi dari mata kuliah atau unit terkait.'],source:'Menu layanan mahasiswa (berdasarkan tampilan)',next:'Jika jadwal tidak muncul atau terdapat perbedaan informasi, konfirmasikan kepada HSA.'},
+ {keys:['nilai','hasil belajar'],title:'Melihat nilai mata kuliah',text:'Informasi nilai dapat diperiksa melalui:',steps:['Buka menu <b>Daftar Nilai</b> atau halaman mata kuliah.','Pilih mata kuliah yang ingin diperiksa.','Perhatikan informasi nilai yang ditampilkan pada LMS.'],source:'Menu layanan mahasiswa (berdasarkan tampilan)',next:'Untuk koreksi atau klarifikasi nilai, gunakan prosedur resmi yang ditetapkan IOU.'},
+ {keys:['hsa','petugas','bantuan manusia'],title:'Kapan menghubungi HSA?',text:'Eskalasi ke HSA disarankan jika:',steps:['Informasi yang dibutuhkan tidak tersedia pada panduan.','Terjadi kendala akun atau akses yang memerlukan pemeriksaan staf.','Ada perbedaan informasi akademik yang perlu dikonfirmasi.','Masalah membutuhkan tindak lanjut atau keputusan petugas.'],source:'Alur eskalasi yang diusulkan',next:'Gunakan tombol “Eskalasi ke HSA” untuk mengisi ringkasan kendala.'}
+];
+function findAnswer(q){let s=q.toLowerCase();return answers.find(a=>a.keys.some(k=>s.includes(k)))||null;}
+const chat=document.getElementById('chatMessages');
+function addMessage(html,who){let wrap=document.createElement('div');wrap.className='msg '+who;wrap.innerHTML=html;chat.appendChild(wrap);chat.scrollTop=chat.scrollHeight;}
+function sendChat(q){let input=document.getElementById('chatInput');q=(q||input.value).trim();if(!q)return;input.value='';addMessage(escapeHtml(q),'user');setTimeout(()=>{let a=findAnswer(q);if(!a){addMessage('Saya belum menemukan jawaban yang cukup pasti pada basis pengetahuan demo. Agar tidak memberikan informasi yang keliru, pertanyaan ini sebaiknya diteruskan kepada HSA.','bot');return;}let list=a.steps.map(s=>'<li>'+s+'</li>').join('');addMessage('<strong>'+a.title+'</strong><br>'+a.text+'<ol class="answer-list">'+list+'</ol><div>'+a.next+'</div><div class="source-row"><span class="source-chip">SUMBER: '+a.source+'</span><span class="source-chip">DEMO FAQ</span></div><div class="feedback">Apakah jawaban ini membantu? <button onclick="toast(&quot;Terima kasih atas umpan balik Anda.&quot;)">Ya</button><button onclick="openHsa()">Perlu bantuan</button></div>','bot');},420);}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.getElementById('sendChat').onclick=()=>sendChat();document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat();});
+document.querySelectorAll('[data-question]').forEach(b=>b.addEventListener('click',()=>{go('help');document.querySelectorAll('[data-help-tab]').forEach(x=>x.classList.toggle('active',x.dataset.helpTab==='ai'));showHelpTab('ai');sendChat(b.dataset.question);}));
+document.querySelectorAll('[data-help-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-help-tab]').forEach(x=>x.classList.toggle('active',x===b));showHelpTab(b.dataset.helpTab);}));
+function showHelpTab(tab){['ai','faq','guide'].forEach(t=>document.getElementById('help-'+t).style.display=t===tab?'block':'none');}
+function openHsa(){document.getElementById('hsaModal').classList.add('show');}
+document.getElementById('openHsa').onclick=openHsa;document.getElementById('sideHsa').onclick=openHsa;document.getElementById('cancelHsa').onclick=()=>document.getElementById('hsaModal').classList.remove('show');
+document.getElementById('submitHsa').onclick=()=>{document.getElementById('hsaModal').classList.remove('show');toast('Simulasi eskalasi berhasil ditampilkan. Tidak ada tiket yang dikirim ke sistem HSA.');};
+
+const tourSteps=[
+ {page:'dashboard',title:'Selamat datang di IOU Smart Start',text:'Ini adalah dashboard mahasiswa. Tur lengkap ini akan mengenalkan seluruh area utama dan fitur penting satu per satu.',target:null},
+ {page:'dashboard',title:'Demo Kursus',text:'Kartu ini menjadi area pengenalan untuk melihat contoh lingkungan pembelajaran. Gunakan sebagai titik awal sebelum menjelajahi mata kuliah.',target:'#dashboard .tile:nth-child(1)'},
+ {page:'dashboard',title:'Kursus Saya',text:'Buka daftar mata kuliah yang sedang atau pernah ditempuh. Dari halaman kursus, mahasiswa dapat menemukan materi, aktivitas, dan Assignment.',target:'#dashboard .tile:nth-child(2)'},
+ {page:'dashboard',title:'Panduan Perkuliahan Mahasiswa',text:'Area ini mengarahkan mahasiswa ke panduan alur perkuliahan, kewajiban, dan informasi penting selama studi.',target:'#dashboard .tile:nth-child(3)'},
+ {page:'dashboard',title:'Pusat Bantuan AI',text:'Pusat bantuan menyediakan jawaban awal untuk pertanyaan umum. Di dalamnya terdapat AI Knowledge Base, FAQ, panduan, dan eskalasi ke HSA.',target:'#dashboard .tile:nth-child(4)'},
+ {page:'dashboard',title:'Registrasi Mata Kuliah',text:'Kartu ini menjadi pintasan ke informasi registrasi mata kuliah. Pada LMS produksi, fungsi dan hak akses mengikuti aturan akademik yang berlaku.',target:'#dashboard .tile:nth-child(5)'},
+ {page:'dashboard',title:'Jadwal Kegiatan',text:'Gunakan area jadwal untuk menemukan agenda atau kegiatan akademik yang tersedia pada akun mahasiswa.',target:'#dashboard .tile:nth-child(6)'},
+ {page:'dashboard',title:'Daftar Nilai',text:'Pintasan ini membantu mahasiswa menemukan informasi nilai pada menu yang tersedia di portal.',target:'#dashboard .tile:nth-child(7)'},
+ {page:'dashboard',title:'Hubungi HSA',text:'Jika pertanyaan membutuhkan pemeriksaan akun, konfirmasi resmi, atau tindak lanjut petugas, mahasiswa dapat menghubungi Helpdesk Student Affairs.',target:'#dashboard .tile:nth-child(8)'},
+ {page:'dashboard',title:'Navigasi Beranda',text:'Menu Beranda membawa Anda kembali ke dashboard mahasiswa dan kumpulan pintasan layanan.',target:'.nav button[data-page="dashboard"]'},
+ {page:'courses',title:'Navigasi Kursus Saya',text:'Pilih menu Kursus Saya untuk melihat mata kuliah dan aktivitas pembelajaran.',target:'.nav button[data-page="courses"]'},
+ {page:'courses',title:'Filter mata kuliah',text:'Gunakan tab MK Saat Ini, Semua MK, MK yang Ditempuh, dan Status Kelulusan untuk menelusuri daftar sesuai kebutuhan.',target:'#courses .course-tabs'},
+ {page:'courses',title:'Kartu mata kuliah',text:'Setiap kartu menampilkan nama mata kuliah dan area aktivitas. Pilih mata kuliah yang sesuai untuk melanjutkan kegiatan belajar.',target:'#courses .course-card'},
+ {page:'courses',title:'Assignment / Tugas',text:'Tautan Assignment digunakan untuk melihat instruksi tugas, tenggat, dan proses pengumpulan. Dalam prototype ini tautan hanya menampilkan notifikasi simulasi.',target:'#courses .course-card .textlink'},
+ {page:'courses',title:'Panduan tugas kontekstual',text:'Tombol Panduan Tugas mengarahkan mahasiswa ke Pusat Bantuan dengan contoh pertanyaan terkait pengumpulan tugas.',target:'#courses .course-card .course-action .btn'},
+ {page:'help',helpTab:'ai',title:'Pusat Bantuan Mahasiswa',text:'Inilah pusat bantuan terintegrasi. Mahasiswa dapat bertanya melalui AI Knowledge Base atau mencari informasi melalui FAQ dan panduan.',target:'#help .help-hero'},
+ {page:'help',helpTab:'ai',title:'AI Knowledge Base',text:'Asisten informasi membantu menjawab pertanyaan umum berdasarkan kumpulan FAQ dan panduan yang disiapkan serta divalidasi oleh unit terkait.',target:'#help-ai .assistant-head'},
+ {page:'help',helpTab:'ai',title:'Pertanyaan populer',text:'Pilih salah satu pertanyaan cepat untuk melihat contoh jawaban. Ini memudahkan mahasiswa yang belum tahu bagaimana merumuskan pertanyaan.',target:'#help-ai .suggestions'},
+ {page:'help',helpTab:'ai',title:'Kolom chat AI',text:'Ketik pertanyaan dengan bahasa sehari-hari, lalu tekan tombol kirim atau Enter. Prototype akan menampilkan jawaban berdasarkan skenario FAQ demo.',target:'#help-ai .composerbox'},
+ {page:'help',helpTab:'ai',title:'Eskalasi ke HSA',text:'Jika jawaban tidak tersedia atau kendala memerlukan bantuan staf, gunakan tombol ini untuk membuka formulir eskalasi simulasi.',target:'#help-ai .escalatebar'},
+ {page:'help',helpTab:'faq',title:'FAQ & Artikel Bantuan',text:'Halaman FAQ mengelompokkan topik umum. Klik kartu untuk mengirim pertanyaan terkait ke AI Knowledge Base dan melihat contoh jawaban.',target:'#help-faq .faq-grid'},
+ {page:'help',helpTab:'guide',title:'Panduan Mahasiswa',text:'Kumpulan panduan ringkas membantu mahasiswa memahami akses materi, Assignment, jadwal, dan kendala akun.',target:'#help-guide .faq-grid'},
+ {page:'help',helpTab:'ai',title:'Menu Hubungi HSA',text:'Gunakan menu Hubungi HSA untuk kasus yang tidak dapat diselesaikan melalui panduan mandiri atau membutuhkan tindak lanjut petugas.',target:'#help .side-note'},
+ {page:'guide',title:'Alur Self-Onboarding',text:'Alur ini merangkum perjalanan mahasiswa: login, mengikuti Guided Tour, mengakses materi, mengerjakan tugas, lalu memperoleh bantuan AI atau HSA.',target:'#guide .journey'},
+ {page:'guide',title:'Mulai Guided Tour kembali',text:'Mahasiswa dapat memulai kembali tur onboarding untuk mengulang pengenalan fitur. Tur dapat dilewati dan ditutup kapan saja.',target:'#launchTour2'}
+];
+let ti=0;
+function prepareTourStep(t){
+ go(t.page);
+ if(t.helpTab){
+  document.querySelectorAll('[data-help-tab]').forEach(x=>x.classList.toggle('active',x.dataset.helpTab===t.helpTab));
+  showHelpTab(t.helpTab);
+ }
+}
+function placeTour(){
+ const b=document.getElementById('tourBox');
+ b.style.left='50%';b.style.right='auto';b.style.top='auto';
+ b.style.bottom='max(16px,env(safe-area-inset-bottom))';
+ b.style.transform='translateX(-50%)';
+}
+function renderTour(){
+ document.querySelectorAll('.tourfocus').forEach(x=>x.classList.remove('tourfocus'));
+ let t=tourSteps[ti];prepareTourStep(t);
+ document.getElementById('tourTitle').textContent=t.title;
+ document.getElementById('tourText').textContent=t.text;
+ document.getElementById('tourCount').textContent='FITUR '+(ti+1)+' / '+tourSteps.length;
+ document.getElementById('tourProgress').style.width=((ti+1)/tourSteps.length*100)+'%';
+ document.getElementById('tourPrev').disabled=ti===0;
+ document.getElementById('tourPrev').style.opacity=ti===0?'.45':'1';
+ document.getElementById('tourNext').textContent=ti===tourSteps.length-1?'Selesai ✓':'Lanjut →';
+ if(t.target){
+  let el=document.querySelector(t.target);
+  if(el){
+   el.classList.add('tourfocus');
+   // Reserve the sticky navigation above and the fixed guide dock below.
+   setTimeout(()=>keepTargetVisible(el),100);
+  }
+ }
+ setTimeout(placeTour,100);
+}
+function keepTargetVisible(el){
+ if(!el || !el.isConnected) return;
+ const panel=document.getElementById('tourBox');
+ const topbar=document.querySelector('.topbar');
+ const topSafe=(topbar?topbar.getBoundingClientRect().bottom:0)+18;
+ const bottomSafe=window.innerHeight-panel.getBoundingClientRect().height-28;
+ const r=el.getBoundingClientRect();
+ const safeHeight=bottomSafe-topSafe;
+ let delta=0;
+ if(r.height>safeHeight) delta=r.top-topSafe;
+ else if(r.top<topSafe) delta=r.top-topSafe;
+ else if(r.bottom>bottomSafe) delta=r.bottom-bottomSafe;
+ if(Math.abs(delta)>2) window.scrollBy({top:delta,behavior:'smooth'});
+ setTimeout(()=>{
+  if(!el.isConnected) return;
+  const rr=el.getBoundingClientRect();
+  const top2=(document.querySelector('.topbar')?.getBoundingClientRect().bottom||0)+14;
+  const bottom2=window.innerHeight-panel.getBoundingClientRect().height-22;
+  let correction=0;
+  if(rr.top<top2) correction=rr.top-top2;
+  else if(rr.bottom>bottom2) correction=rr.bottom-bottom2;
+  if(Math.abs(correction)>5) window.scrollBy({top:correction,behavior:'smooth'});
+ },450);
+}
+function startTour(){
+ ti=0;
+ document.getElementById('tourOverlay').classList.add('show');
+ document.getElementById('tourBox').classList.add('show');
+ renderTour();
+}
+function stopTour(){
+ document.getElementById('tourOverlay').classList.remove('show');
+ document.getElementById('tourBox').classList.remove('show');
+ document.querySelectorAll('.tourfocus').forEach(x=>x.classList.remove('tourfocus'));
+ toast('Tur lengkap selesai. Anda telah mengenal fitur utama IOU Smart Start!');
+}
+document.getElementById('launchTour').onclick=startTour;
+document.getElementById('launchTour2').onclick=startTour;
+document.getElementById('tourClose').onclick=stopTour;
+document.getElementById('tourSkip').onclick=stopTour;
+document.getElementById('tourPrev').onclick=()=>{
+ if(ti>0){ti--;renderTour();}
+};
+document.getElementById('tourNext').onclick=()=>{
+ if(ti===tourSteps.length-1){stopTour();return;}
+ ti++;renderTour();
+};
+window.addEventListener('resize',()=>{
+ if(document.getElementById('tourBox').classList.contains('show'))placeTour();
+});
+</script>
+</body>
+</html>
